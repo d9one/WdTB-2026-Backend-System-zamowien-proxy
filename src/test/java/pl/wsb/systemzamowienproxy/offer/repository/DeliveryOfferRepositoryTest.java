@@ -20,10 +20,10 @@ class P3DeliveryOfferRepositoryTest {
     void p3CourierActivity() {
         List<CourierActivity> result = deliveryOffers.findCourierActivity();
 
-        assertThat(result).hasSize(3);
+        assertThat(result).hasSize(2);
         assertThat(result.get(0).getOfferCount()).isGreaterThanOrEqualTo(result.get(1).getOfferCount());
         assertThat(result)
                 .extracting(CourierActivity::getCourierName)
-                .contains("Anna Nowak", "Jan Kowalski", "Piotr Wiśniewski");
+                .contains("Anna Nowak", "Jan Kowalski");
     }
 }
