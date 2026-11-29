@@ -17,3 +17,4 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
             """)
     List<Customer> findCouriersWithMinDeliveryFee(@Param("minFee") BigDecimal minFee);
 }
+
