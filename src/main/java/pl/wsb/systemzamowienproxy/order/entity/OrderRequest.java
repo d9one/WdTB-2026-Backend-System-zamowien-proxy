@@ -1,6 +1,7 @@
 package pl.wsb.systemzamowienproxy.order.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import pl.wsb.systemzamowienproxy.customer.entity.Customer;
 import pl.wsb.systemzamowienproxy.offer.entity.DeliveryOffer;
 import pl.wsb.systemzamowienproxy.tag.entity.Tag;
@@ -47,6 +48,16 @@ public class OrderRequest {
         this.requestDate = requestDate;
     }
 
+    public OrderRequest(String itemName, BigDecimal budget, OrderStatus status,
+                        String originCountry, LocalDate requestDate, Customer customer) {
+        this.itemName = itemName;
+        this.budget = budget;
+        this.status = status;
+        this.originCountry = originCountry;
+        this.requestDate = requestDate;
+        this.customer = customer;
+    }
+
     public Long getId() { return id; }
     public String getItemName() { return itemName; }
     public BigDecimal getBudget() { return budget; }
@@ -54,6 +65,7 @@ public class OrderRequest {
     public String getOriginCountry() { return originCountry; }
     public LocalDate getRequestDate() { return requestDate; }
 
+    @Getter
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
@@ -66,4 +78,5 @@ public class OrderRequest {
 
     @OneToMany(mappedBy = "orderRequest")
     private List<DeliveryOffer> deliveryOffers = new ArrayList<>();
+
 }
